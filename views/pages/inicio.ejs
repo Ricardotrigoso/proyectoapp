@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlazaModa | Tienda Online</title>
+    <!-- 🔥 ESTA LÍNEA ES LA CLAVE PARA LOS COLORES: -->
+    <link rel="stylesheet" href="/css/styles.css">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="logo">PLAZAMODA</div>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Buscar productos (ej. iPhone, Falda)...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="user-actions">
+            <div class="action-btn" onclick="openLogin()">
+                <i class="fas fa-user"></i> <span>Ingresar</span>
+            </div>
+            <div class="action-btn" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MENÚ CATEGORÍAS -->
+    <nav class="categories">
+        <button onclick="filterCategory('todos')" class="active-cat">Todo</button>
+        <button onclick="filterCategory('hombre')">Hombres</button>
+        <button onclick="filterCategory('mujer')">Mujeres</button>
+        <button onclick="filterCategory('equipo')">Equipo/Tech</button>
+    </nav>
+
+    <!-- HERO SECTION (IMAGEN PRINCIPAL) -->
+    <section class="hero-section">
+        <div class="hero-overlay">
+            <h1>EL LEGADO DE LA NATURALEZA</h1>
+            <p>Descubre nuestra nueva colección de temporada.</p>
+            <button onclick="scrollToProducts()">EXPLORAR AHORA</button>
+        </div>
+    </section>
+
+    <!-- CARRUSEL -->
+    <section class="banner-carousel">
+        <div class="carousel-container">
+            <img id="rotating-banner" src="/imagenes/banners/oferta.jpg" alt="Oferta Especial">
+        </div>
+    </section>
+
+    <!-- GRID DE PRODUCTOS -->
+    <section class="products-container" id="catalogo">
+        <h2>Nuestros Productos</h2>
+        <div class="grid" id="product-grid">
+            <!-- Los productos cargan aquí con JS -->
+        </div>
+    </section>
+
+    <!-- MODAL LOGIN -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLogin()">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Correo Electrónico *</label>
+                    <input type="email" id="emailInput" placeholder="usuario@ejemplo.com">
+                    <small class="error-msg" id="emailError"></small>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña *</label>
+                    <input type="password" id="passInput" placeholder="********">
+                    <small class="error-msg" id="passError"></small>
+                </div>
+                <button type="submit" class="btn-primary">Ingresar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL CARRITO -->
+    <div id="cartModal" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Mi Carrito</h3>
+            <button onclick="toggleCart()" class="close-cart">&times;</button>
+        </div>
+        <div id="cart-items" class="cart-body"></div>
+        <div class="cart-footer">
+            <div class="total">Total: S/ <span id="cart-total">0.00</span></div>
+            <button class="btn-primary" onclick="checkout()">Procesar Compra</button>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="/js/script.js"></script>
+</body>
+</html>

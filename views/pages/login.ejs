@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | PlazaModa</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><a href="/" style="color:white; text-decoration:none;">PLAZAMODA</a></div>
+    </header>
+    <div class="modal-content" style="margin: 50px auto; max-width: 400px; position:static;">
+        <h2>Iniciar Sesión</h2>
+        <form onsubmit="handleLoginPage(event)">
+            <div class="form-group">
+                <label>Correo</label>
+                <input type="email" id="pageEmail" required>
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" id="pagePass" required>
+            </div>
+            <button class="btn-primary">Entrar</button>
+        </form>
+    </div>
+    <script src="/js/script.js"></script>
+</body>
+</html>
+
+**B. Archivo: `src/views/pages/cart.ejs`**
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrito | PlazaModa</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><a href="/" style="color:white; text-decoration:none;">PLAZAMODA</a></div>
+    </header>
+    <div class="products-container" style="max-width:800px; margin:0 auto;">
+        <h2>Tu Carrito</h2>
+        <div id="full-cart-list" style="background:white; padding:20px; margin-top:20px; border-radius:8px;"></div>
+        <div style="text-align:right; margin-top:20px;">
+            <h3>Total: S/ <span id="page-cart-total">0.00</span></h3>
+            <a href="/checkout" class="btn-primary" style="display:inline-block; width:auto;">Ir a Pagar</a>
+        </div>
+    </div>
+    <script src="/js/script.js"></script>
+</body>
+</html>
+
+**C. Archivo: `src/views/pages/checkout.ejs`**
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pago | PlazaModa</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><a href="/" style="color:white; text-decoration:none;">PLAZAMODA</a></div>
+    </header>
+    <div class="modal-content" style="margin:50px auto; max-width:500px; position:static;">
+        <h2>Finalizar Compra</h2>
+        <form onsubmit="handleCheckoutPage(event)">
+            <div class="form-group"><label>Dirección</label><input type="text" required></div>
+            <div class="form-group"><label>Tarjeta</label><input type="text" required></div>
+            <button class="btn-primary">Pagar</button>
+        </form>
+    </div>
+    <script src="/js/script.js"></script>
+</body>
+</html>
+
+Asegúrate de tener estos archivos creados, reiniciar el servidor y probar de nuevo. ¡Debería funcionar!

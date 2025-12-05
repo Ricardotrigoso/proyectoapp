@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+<div class="detalle-wrapper">
+    <div class="col-img">
+        <img src="<%= producto.imagenNormal %>" alt="<%= producto.nombre %>">
+    </div>
+
+    <div class="col-text">
+        <p class="migas">Inicio > <%= producto.categoria %> > <%= producto.nombre %></p>
+        
+        <h1><%= producto.nombre %></h1>
+        <h2 class="precio-big">S/ <%= producto.precio %></h2>
+        
+        <p class="descripcion-larga">
+            <%= producto.descripcionLarga %>
+        </p>
+
+        <div class="acciones">
+            <button class="btn-comprar">Añadir al Carrito</button>
+        </div>
+        
+        <hr>
+        <div class="extra-info">
+            <p>🚚 Envío a todo el país</p>
+            <p>🛡️ Garantía de devolución</p>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

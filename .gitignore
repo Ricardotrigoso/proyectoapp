@@ -1,0 +1,16 @@
+Dependencias (NUNCA subir esto)
+
+node_modules/
+
+Variables de entorno (Tus contraseñas privadas)
+
+.env
+
+Archivos de sistema
+
+.DS_Store
+Thumbs.db
+
+Logs
+
+npm-debug.log

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Finalizar Compra | PlazaModa</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><a href="/" style="color:white; text-decoration:none;">PLAZAMODA</a></div>
+    </header>
+
+    <div class="modal-content" style="margin: 30px auto; max-width: 600px;">
+        <h2>Datos de Envío y Pago</h2>
+        <form onsubmit="handleCheckoutPage(event)">
+            <h3>1. Información Personal</h3>
+            <div class="form-group">
+                <label>Nombre Completo</label>
+                <input type="text" id="checkoutName" required>
+            </div>
+            
+            <h3>2. Dirección de Envío</h3>
+            <div class="form-group">
+                <label>Dirección</label>
+                <input type="text" required placeholder="Av. Siempre Viva 123">
+            </div>
+            <div class="form-group">
+                <label>Ciudad</label>
+                <input type="text" required placeholder="Lima">
+            </div>
+
+            <h3>3. Método de Pago</h3>
+            <div class="form-group">
+                <label>Número de Tarjeta</label>
+                <input type="text" required placeholder="0000 0000 0000 0000">
+            </div>
+            
+            <button type="submit" class="btn-primary">CONFIRMAR PAGO</button>
+        </form>
+    </div>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>EL LEGADO DE LA NATURALEZA</h1>
+        <p>Descubre nuestra nueva colección de temporada.</p>
+        <a href="#catalogo" class="btn-hero">EXPLORAR</a>
+    </div>
+</section>
+
+<div id="catalogo" class="container">
+    <h2 class="section-title">Nuestras Ofertas</h2>
+
+    <div class="grid-productos">
+        <% productos.forEach(prod => { %>
+            <a href="/producto/<%= prod._id %>" class="card-link">
+                <article class="producto-card">
+                    <div class="imagen-wrapper">
+                        <span class="badge"><%= prod.categoria %></span>
+                        <img src="<%= prod.imagenNormal %>" class="img-front" alt="<%= prod.nombre %>">
+                        <img src="<%= prod.imagenHover %>" class="img-back" alt="<%= prod.nombre %>">
+                    </div>
+                    
+                    <div class="info">
+                        <h3><%= prod.nombre %></h3>
+                        <p class="desc"><%= prod.descripcionCorta %></p>
+                        <div class="precio-row">
+                            <span class="precio">S/ <%= prod.precio %></span>
+                            <button class="btn-add">+</button>
+                        </div>
+                    </div>
+                </article>
+            </a>
+        <% }) %>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
